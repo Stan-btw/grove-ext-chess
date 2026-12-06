@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "id": "chess",
+  "name": "Chess",
+  "description": "Play chess against a built-in AI opponent (Easy / Medium / Hard) with persistent preferences",
+  "version": "1.0.0",
+  "sdk_version": "^1.0.0",
+  "author": { "name": "Stan", "url": "https://github.com/Stan-btw" },
+  "repository": "https://github.com/Stan-btw/grove-ext-chess",
+  "category": "games",
+  "icon": { "lucide": "Crown", "sfSymbol": "crown", "emoji": "♞" },
+  "runtime": "host-esm",
+  "entry": "dist/entry.js",
+  "keywords": ["chess", "game", "board", "ai", "play", "checkmate"],
+  "capabilities": ["spawn_windows", "dashboard_tab", "storage"],
+  "dashboard": {
+    "section": "games",
+    "label": "Chess",
+    "order": 10,
+    "embedded": true,
+    "popoutWindowId": "chess"
+  },
+  "launcher": {
+    "commands": [
+      {
+        "id": "open-chess",
+        "title": "Chess",
+        "subtitle": "Play chess against a built-in AI · Easy / Medium / Hard",
+        "keywords": ["chess", "game", "board", "ai", "play", "checkmate"],
+        "icon": { "emoji": "♞" },
+        "action": { "type": "open_window", "windowId": "chess" }
+      }
+    ]
+  },
+  "windows": [
+    {
+      "id": "chess",
+      "label": "Chess",
+      "width": 760,
+      "height": 640,
+      "singleInstance": true
+    }
+  ],
+  "backend": { "type": "none" }
+}
